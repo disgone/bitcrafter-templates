@@ -1,0 +1,10 @@
+<Project>
+  <!-- Central Package Management: every package version belongs here as a
+       PackageVersion item, never on the PackageReference itself (that is
+       NU1008). Add one line per package, in this file only. -->
+  <ItemGroup>
+    <!-- <PackageVersion Include="Example" Version="1.0.0" /> -->
+  </ItemGroup>
+
+  <!-- Generated and added on 01/01/1999 via bitcrafter-buildprops -->
+</Project>

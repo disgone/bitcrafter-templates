@@ -12,6 +12,25 @@
     "language": "C#",
     "type": "item"
   },
+  "sources": [
+    {
+      "source": "./",
+      "target": "./",
+      "modifiers": [
+        {
+          "exclude": [
+            "Directory.Packages.props"
+          ]
+        },
+        {
+          "condition": "(enableCpm)",
+          "include": [
+            "Directory.Packages.props"
+          ]
+        }
+      ]
+    }
+  ],
   "symbols": {
     "createdDate": {
       "type": "generated",
@@ -37,7 +56,6 @@
       "description": "Sets the 'Authors' assembly metadata for all projects in the solution, used to identify the authors of the project."
     },
     "company": {
-      "binding": "",
       "type": "parameter",
       "datatype": "string",
       "defaultValue": "Acme Inc",
@@ -49,16 +67,14 @@
       "datatype": "bool",
       "defaultValue": "true",
       "description": "When true, build warnings are treated as errors.",
-      "displayName": "Treat Warnings as Errors",
-      "shortName": "twae"
+      "displayName": "Treat Warnings as Errors"
     },
     "enableCpm": {
       "type": "parameter",
       "datatype": "bool",
       "defaultValue": "true",
       "description": "When true, enables Central Package Management (CPM) for the solution.",
-      "displayName": "Enable Central Package Management",
-      "shortName": "cpm"
+      "displayName": "Enable Central Package Management"
     }
   }
 }
