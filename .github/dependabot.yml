@@ -1,0 +1,9 @@
+version: 2
+
+updates:
+  # Only Actions: this repo has no PackageReference, so a nuget block would
+  # scan nothing. The workflow pins exact action tags; dependabot moves them.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
