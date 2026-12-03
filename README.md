@@ -2,6 +2,8 @@
 
 A curated set of .NET templates for bootstrapping projects and configs. Built around my workflow, but easy to fork or adapt.
 
+> **Personal utility, no warranty.** This is open source so you can read it, fork it, and learn from it — it is a personal tool maintained in the open, not a supported product. There is no support commitment and no promise it fits your needs. Breaking changes can land in any release, including one that only moves the patch version: if you need stability, install from a tag or a pinned commit rather than tracking `main`. Provided under the [MIT license](LICENSE), without warranty of any kind.
+
 ## Prerequisites
 
 - [.NET SDK](https://dotnet.microsoft.com/download)
