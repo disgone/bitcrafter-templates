@@ -66,11 +66,13 @@ Creates a `Directory.Build.props` file with common project settings, designed to
 **Usage with optional parameters:**
 
 ```sh
-dotnet new bitcrafter-buildprops -au "Janet Doe" -c "Some Company, LLC" --twae false --cpm false
+dotnet new bitcrafter-buildprops -au "Janet Doe" -c "Some Company, LLC" -tr false -e false
 ```
 
 **Parameters:**
 -   `-au` or `--authors`: Sets the 'Authors' assembly metadata.
 -   `-c` or `--company`: Sets the 'Company' assembly metadata.
--   `--twae` or `--treat-warnings-as-errors`: Set to `true` (default) to treat build warnings as errors, or `false` to allow warnings.
--   `--cpm` or `--enable-cpm`: Set to `true` (default) to enable Central Package Management, or `false` to disable.
+-   `-tr` or `--treatWarningsAsErrors`: Set to `true` (default) to treat build warnings as errors, or `false` to allow warnings.
+-   `-e` or `--enableCpm`: Set to `true` (default) to enable Central Package Management, or `false` to disable.
+
+Boolean options default to `true`, so a bare `-tr` or `-e` means `true`; pass the value explicitly to turn one off (`-tr false`).
