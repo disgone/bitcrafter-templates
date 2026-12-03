@@ -26,6 +26,11 @@ reject_text() {
 	! grep -qF -- "$2" "$1" || fail "${1#"$WORK"/} still contains: $2"
 	pass "$(basename "$1") free of: $2"
 }
+require_xml() {
+	python3 -c 'import sys, xml.etree.ElementTree as ET; ET.parse(sys.argv[1])' "$1" \
+		|| fail "${1#"$WORK"/} is not well-formed XML — generated projects will not evaluate"
+	pass "$(basename "$1") is well-formed XML"
+}
 
 step "Install the pack under test"
 dotnet new uninstall . >/dev/null 2>&1 || true
@@ -74,6 +79,45 @@ require_text "$syms" "<Authors>Jane Doe</Authors>"
 require_text "$syms" "<Company>Some Company, LLC</Company>"
 require_text "$syms" "Copyright © $(date +%Y) Some Company, LLC"
 reject_text "$syms" "Acme Inc"
+
+step "Generated files are well-formed and actually build"
+require_xml "$props"
+require_xml "$WORK/default/Directory.Packages.props"
+require_xml "$off"
+# Text assertions cannot see a malformed element: a stray character inside
+# <PropertyGroup> ships fine and then fails MSB4067 in the user's repo.
+probe="$WORK/probe"
+mkdir -p "$probe/app"
+cp "$props" "$WORK/default/Directory.Packages.props" "$probe/"
+cat >"$probe/app/app.csproj" <<'PROBE'
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+  </PropertyGroup>
+</Project>
+PROBE
+cat >"$probe/app/Placeholder.cs" <<'PROBE'
+namespace Probe;
+
+/// <summary>
+/// Gives the compiler something to build. The generated props turn warnings
+/// into errors and runs the recommended analyzers, so this has to be a
+/// namespace-scoped, fully documented type — anything sloppier fails the probe.
+/// </summary>
+public static class Placeholder
+{
+	/// <summary>A value.</summary>
+	public static int Value => 1;
+}
+PROBE
+if ! dotnet build "$probe/app/app.csproj" --nologo -v q >"$WORK/build.log" 2>&1; then
+	cat "$WORK/build.log" >&2
+	fail "a project using the generated Directory.Build.props does not build"
+fi
+pass "a project using the generated props builds"
+cpm="$(dotnet msbuild "$probe/app/app.csproj" -getProperty:ManagePackageVersionsCentrally -nologo)"
+[ "$cpm" = "true" ] || fail "generated props do not enable CPM (ManagePackageVersionsCentrally=$cpm)"
+pass "MSBuild evaluates CPM as true from the generated props"
 
 step "bitcrafter-editorconfig"
 dotnet new bitcrafter-editorconfig -o "$WORK/ec" >/dev/null
