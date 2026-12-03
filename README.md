@@ -61,7 +61,7 @@ Creates a `Directory.Build.props` file with common project settings, designed to
 -   **Code Analysis**: Enables .NET analyzers and enforces code style in build. By default, build warnings are treated as errors.
 -   **Deterministic Builds**: Ensures reproducible builds by setting the `Deterministic` property to `true`.
 -   **Source Link**: Conditionally enables Source Link properties for projects intended to be packed as NuGet packages, improving debugging experience.
--   **Central Package Management (CPM)**: Optionally enables CPM for the solution, promoting consistent package versioning.
+-   **Central Package Management (CPM)**: Optionally enables CPM for the solution, promoting consistent package versioning. When enabled, a `Directory.Packages.props` is emitted alongside `Directory.Build.props` to hold the `PackageVersion` items; set it to `false` to skip both.
 
 **Usage with optional parameters:**
 

@@ -1,0 +1,8 @@
+<Project>
+  <!-- Central Package Management for this repository: a package version lives
+       here as a PackageVersion item, never on the PackageReference itself
+       (that is NU1008). This project references no packages yet. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+</Project>
