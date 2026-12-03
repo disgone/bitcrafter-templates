@@ -1,11 +1,6 @@
 `dotnet new` template pack. Nothing here is compiled: `TemplateMenagerie.csproj` only packs `templates/**` as `content` (`Compile Remove="**\*"`, `IncludeBuildOutput=false`). Do not add source files, project references, or a build step.
 
-Verify by installing and instantiating, never by `dotnet build`:
-
-```sh
-dotnet new install .   # re-run after every edit; stale install hides changes
-dotnet new bitcrafter-buildprops -o /tmp/t --treatWarningsAsErrors false --enableCpm false -au X -c Y
-```
+Verify with `./verify-templates.sh`, never `dotnet build`. It handles the stale-install trap and exercises every option path; CI runs the same script. Add an assertion there when you add a symbol or a file.
 
 ## Commits and branches
 

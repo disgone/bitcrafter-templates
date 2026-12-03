@@ -30,14 +30,13 @@ Branch from `main` as `feature/<scope>`, open a pull request into `main`, one co
 
 ## Verifying a change
 
-Templates are not compiled, so `dotnet build` says nothing about whether they generate correctly:
+Templates are not compiled, so `dotnet build` says nothing about whether they generate correctly. Run the check CI runs:
 
 ```sh
-dotnet new uninstall . && dotnet new install .   # a stale install hides your edit
-dotnet new bitcrafter-buildprops -o /tmp/t --treatWarningsAsErrors false
+./verify-templates.sh
 ```
 
-Instantiate the default path and every toggled path for any symbol you touched, then read the generated files rather than trusting the exit code.
+It reinstalls the pack, instantiates every template down each option path, asserts the generated files and replacement tokens, packs, and asserts the package carries only template content. Run `dotnet new uninstall .` first if you edited content and the output looks stale.
 
 ## Editing template content
 
