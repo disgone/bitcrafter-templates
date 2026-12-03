@@ -44,8 +44,21 @@ reject_text "$props" "01/01/1999"
 reject_text "$props" "<Copyright>Copyright © 1999"
 require_text "$props" "Copyright © $(date +%Y)"
 
+step "Help advertises the flags the README documents"
+help="$(dotnet new bitcrafter-buildprops -h)"
+for flag in --authors --company --treat-warnings-as-errors --enable-cpm; do
+	grep -q -- "$flag" <<<"$help" || fail "help does not list $flag"
+	pass "help lists $flag"
+done
+# Names are pinned in dotnetcli.host.json. Without it the engine invents
+# aliases from the symbol names (-tr, -e) and the README goes stale.
+for gone in --twae --cpm --treatWarningsAsErrors --enableCpm; do
+	! grep -q -- "$gone" <<<"$help" || fail "help still lists $gone — dotnetcli.host.json is not applying"
+done
+pass "no auto-derived aliases in help"
+
 step "bitcrafter-buildprops with both options off"
-dotnet new bitcrafter-buildprops -o "$WORK/off" --treatWarningsAsErrors false --enableCpm false >/dev/null
+dotnet new bitcrafter-buildprops -o "$WORK/off" --treat-warnings-as-errors false --enable-cpm false >/dev/null
 off="$WORK/off/Directory.Build.props"
 require_file "$off"
 reject_file "$WORK/off/Directory.Packages.props"

@@ -10,7 +10,7 @@ MUST follow `CONTRIBUTING.md`: Conventional Commits on every commit, `feature/<s
 
 - `John Doe`, `Acme Inc`, `1999`, `01/01/1999` in content files are `symbols[].replaces` placeholders. Keep them literal; any other occurrence of those strings in content is silently overwritten.
 - `<!--#if (sym) -->` … `<!--#endif -->` are template conditionals, stripped from output. Keep the XML-comment form or directives ship to users.
-- CLI flags derive from the symbol name (`treatWarningsAsErrors` → `-tr`); a symbol-level `shortName` is ignored, so do not add one. Confirm with `dotnet new bitcrafter-buildprops -h` after editing symbols.
+- CLI flags are declared in `.template.config/dotnetcli.host.json` (`longName` kebab-case, `"shortName": ""` to suppress one), not derived from symbol names — the engine invents aliases like `-tr` otherwise. Add an entry for every new parameter and confirm with `dotnet new bitcrafter-buildprops -h`.
 
 ## Keep in sync
 
